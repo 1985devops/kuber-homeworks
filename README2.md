@@ -46,6 +46,7 @@
 3. Выполнен локальный проброс порта с помощью `kubectl port-forward pod/hello-world 8081:8080`, работа приложения проверена в браузере по адресу `http://localhost:8081` (получен ответ с `Hostname: hello-world`).
 
 ![скрин1](b1.png)
+![скрин1](b2.png)
 
 ---
 
@@ -56,5 +57,5 @@
 3. Оба объекта применены командой `kubectl apply`, проверена автоматическая привязка `Endpoints` к IP-адресу пода (`kubectl get pods,svc,endpoints`).
 4. Выполнен проброс порта к сервису командой `kubectl port-forward service/netology-svc 8082:80` и проверен ответ приложения в браузере по адресу `http://localhost:8082` (`Hostname: netology-web`).
 
-![скрин2](b2.png)
+![скрин2](b3.png)
 
