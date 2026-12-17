@@ -63,6 +63,13 @@
 ![скрин3](c3.png)
 ![скрин4](c4.png)
 
+**Файлы манифестов к Заданию 1:**
+* [deployment.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw3/deployment.yaml)
+* [service.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw3/service.yaml)
+* [multitool-pod.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw3/multitool-pod.yaml)
+
+
+
 # Решение 2
 
 1. Создал Deployment с приложением nginx и добавил в него специальный подготовительный контейнер initContainer на базе busybox. Настроил его так, чтобы он проверял наличие нужного Service в сети и не давал запускаться основному приложению, пока сервис не появится.
@@ -74,6 +81,9 @@
 ![скрин6](c6.png)
 
 
+**Файлы манифестов к Заданию 2:**
+* [deployment-init.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw3/deployment-init.yaml)
+* [service-init.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw3/service-init.yaml)
 
 
 
