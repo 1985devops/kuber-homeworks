@@ -307,11 +307,13 @@ spec:
 2. Так как у local-sc указан kubernetes.io/no-provisioner и режим WaitForFirstConsumer, том local-sc-pv описал вручную, а привязался он к sc-pvc в момент запуска пода.
 3. Применил манифест командой kubectl apply -f sc.yaml, проверил через kubectl get sc,pv,pvc, что local-sc-pv и sc-pvc перешли в статус Bound, и убедился через kubectl exec и tail -f /input/success.txt, что multitool читает строки, которые busybox дописывает каждые 5 секунд.
 
+**Файлы манифестов к Заданию 3:**
+* [sc.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw5/sc.yaml)
+
 ![скрин 8](e8.png)
 ![скрин 9](e9.png)
 
-**Файлы манифестов к Заданию 2:**
-* [sc.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw5/sc.yaml)
+
 
 
 
