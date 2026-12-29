@@ -226,27 +226,48 @@ rules:
 
 ### РЕШЕНИЕ 2
 
-* Сгенерировал самоподписанный SSL-сертификат tls.key и tls.crt для домена https://example.com через openssl и создал TLS-секрет secret-tls.yaml, тип kubernetes.io/tls.
+* Сгенерировал самоподписанный SSL-сертификат tls.key и tls.crt для домена myapp.example.com через openssl и создал TLS-секрет secret-tls.yaml, тип kubernetes.io/tls.
 * Открыл web-app-service, порт 80 для Deployment web-app и настроил ingress-tls.yaml, объект myapp-ingress с маршрутизацией на web-app-service:80 и секцией tls, ссылающейся на myapp-secret-tls.
 * Проверил доступ по HTTPS командой curl -vk --resolve  установилось соединение по TLSv1.3 с созданным сертификатом, сервер вернул HTTP/2 200 и страницу из ConfigMap.
+
+```
+
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout tls.key -out tls.crt -subj "/CN=myapp.example.com"
+
+```
 
 **Файлы манифестов к Заданию 2:**
 * [ingress-tls.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw6/ingress-tls.yaml)
 * [secret-tls.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw6/secret-tls.yaml)
 
 ![скрин 2](f2.png)
+
 ![скрин 3](f3.png)
 
 ### РЕШЕНИЕ 3
 
 * Включил аддон rbac в MicroK8s (microk8s enable rbac) и выпустил клиентский SSL-сертификат для пользователя developer (CN=developer), подписав CSR сертификатом CA кластера /var/snap/microk8s/current/certs/ca.crt и ca.key.
-* Содал Role (role-pod-reader.yaml, объект pod-reader в default) с правами get, list, watch на pods и get, list на pods/log, а также RoleBinding (rolebinding-developer.yaml, объект read-pods-developer), привязавший эту роль к пользователю developer. Проверил доступ от имени --as=developer: просмотр списка, описания и логов пода разрешён, а удаление подов delete pods отклоняется с ошибкой Forbidden.
+* Содал role-pod-reader.yaml, объект pod-reader в default с правами get, list, watch на pods и get, list на pods/log, а также rolebinding-developer.yaml, объект read-pods-developer, привязавший эту роль к пользователю developer.
+* Проверил доступ от имени --as=developer: просмотр списка, описания и логов пода разрешён, а удаление подов delete pods отклоняется с ошибкой Forbidden.
 
-**Файлы манифестов к Заданию 2:**
+```
+
+openssl genrsa -out developer.key 2048
+openssl req -new -key developer.key -out developer.csr -subj "/CN=developer"
+sudo openssl x509 -req -in developer.csr \
+  -CA /var/snap/microk8s/current/certs/ca.crt \
+  -CAkey /var/snap/microk8s/current/certs/ca.key \
+  -CAcreateserial -out developer.crt -days 365
+
+```
+
+**Файлы манифестов к Заданию 3:**
 * [role-pod-reader.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw6/role-pod-reader.yaml)
 * [rolebinding-developer.yaml](https://github.com/1985devops/kuber-homeworks/blob/main/hw6/rolebinding-developer.yaml)
 
 ![скрин 4](f4.png)
+
 ![скрин 5](f5.png)
 
 
