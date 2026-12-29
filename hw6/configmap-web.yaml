@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  HTTP_PORT: "8080"
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+      <meta charset="UTF-8">
+      <title>ConfigMap Demo</title>
+    </head>
+    <body>
+      <h1>Привет из ConfigMap!</h1>
+    </body>
+    </html>
